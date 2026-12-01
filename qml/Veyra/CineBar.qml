@@ -38,11 +38,12 @@ Rectangle {
     readonly property bool compact: controlsWidth < 820
     readonly property bool narrowWorkspace: controlsWidth < 680
     readonly property bool seekPreviewOpen: seekMouse.enabled && (seekMouse.containsMouse || seekArea.scrubbing)
-    readonly property bool editing: volumeSlider.editing
+    // Both editors: double-clicking the slider and clicking the % number (#471).
+    readonly property bool editing: volumeSlider.editing || volumeValue.editing
     // Keep the control window active until a seek releases its mouse grab, too.
     // Returning focus to the owner during scrubbing cancels the MouseArea press.
     readonly property bool interacting: seekArea.scrubbing || volumeSlider.pressed || editing
-    function finishEditing() { volumeSlider.closeEditor(true) }
+    function finishEditing() { volumeSlider.closeEditor(true); volumeValue.closeEditor(true) }
     HoverHandler { id: barHover }
     // Buttons, the seek rail and the volume slider take their own presses first; only
     // a drag that starts on empty pill reaches this one.
@@ -493,6 +494,7 @@ Rectangle {
                     onMoved: moved => veyra.volume = moved
                 }
                 VSliderValue {
+                    id: volumeValue
                     Layout.preferredWidth: 30
                     slider: volumeSlider
                     text: Math.round(veyra.volume * 100) + "%"

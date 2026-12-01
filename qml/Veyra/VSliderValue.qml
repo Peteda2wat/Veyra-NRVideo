@@ -21,6 +21,8 @@ Item {
         if (!editable) return
         input.text = Number((slider.value * slider.inputScale).toFixed(slider.inputDecimals)).toString()
         editor.visible = true
+        // As VSlider.openEditor: a separate tool window (the fullscreen bar) needs OS focus to type.
+        if (valueText.Window.window) valueText.Window.window.requestActivate()
         input.forceActiveFocus()
         input.selectAll()
     }
